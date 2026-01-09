@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+/* ================================
+   ROOT & GLOBAL SETTINGS
+================================ */
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f3f4f6; /* gray-100 */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ================================
+   SELECTION & ACCESSIBILITY
+================================ */
+::selection {
+  background-color: rgb(139, 90, 95);
+  color: white;
+}
+
+:focus-visible {
+  outline: 2px solid rgb(139, 90, 95);
+  outline-offset: 2px;
+}
+
+/* ================================
+   RESET / NORMALIZATION
+================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ================================
+   ADD FILE BUTTON (RECTANGLE)
+================================ */
+.add-file-btn {
+  padding: 8px 18px;
+  background-color: #2563eb; /* blue-600 */
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 10px; /* curvy edges */
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.add-file-btn:hover {
+  background-color: #1d4ed8; /* blue-700 */
+}
+
+.add-file-btn:active {
+  transform: scale(0.97);
+}
+
+/* 🚫 Ensure NO triangle appears */
+.add-file-btn::before,
+.add-file-btn::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* ================================
+   SEND BUTTON (PAPER PLANE)
+================================ */
+.paper-plane-btn {
+  width: 56px;
+  height: 38px;
+  background-color: #000000;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+
+  /* Paper plane shape */
+  clip-path: polygon(
+    0% 0%,
+    100% 50%,
+    0% 100%,
+    22% 50%
+  );
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.paper-plane-btn:hover {
+  transform: translateX(4px);
+  opacity: 0.9;
+}
+
+.paper-plane-btn:active {
+  transform: translateX(6px) scale(0.95);
+}
+
+/* ================================
+   DELETE BUTTON (OPTIONAL)
+================================ */
+.delete-btn {
+  color: #dc2626; /* red-600 */
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  text-decoration: underline;
+}
